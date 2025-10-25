@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+  <body>
+    <div class="w-full h-screen overflow-hidden">
+      <div class="w-full h-screen text-white absolute top-0 left-0 z-[2]">
+        <nav class="w-full flex items-center justify-between py-10 px-10">
+          <h3>Planets</h3>
+          <div class="w-full flex justify-end gap-6">
+            <a href="#">Home</a>
+            <a href="#">About</a>
+            <a href="#">Contact</a>
+          </div>
+        </nav>
+        <div class="absolute top-[15%] left-1/2 -translate-x-1/2 text-center">
+          <div class="w-full h-[6em] md:h-[8em] overflow-hidden">
+            <h1
+              class="h-full text-7xl md:text-9xl font-light tracking-tighter heading"
+            >
+              Earth
+            </h1>
+            <h1
+              class="h-full text-7xl md:text-9xl font-light tracking-tighter heading"
+            >
+              Csilla
+            </h1>
+            <h1
+              class="h-full text-7xl md:text-9xl font-light tracking-tighter heading"
+            >
+              Venus
+            </h1>
+            <h1
+              class="h-full text-7xl md:text-9xl font-light tracking-tighter heading"
+            >
+              Volcanic
+            </h1>
+          </div>
+          <p class="text-sm font-['Gillroy']">
+            Lorem ipsum dolor, sit amet consectetur adipisicing elit.
+          </p>
+          <div
+            class="w-96 h-px bg-gradient-to-r from-transparent via-white to-transparent mt-4"
+          ></div>
+        </div>
+      </div>
+      <canvas id="canvas"></canvas>
+    </div>
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>

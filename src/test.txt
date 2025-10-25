@@ -1,0 +1,100 @@
+import "./style.css";
+import { RGBELoader } from "three/addons/loaders/RGBELoader.js";
+
+import * as THREE from "three";
+// import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import gsap from "gsap";
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(
+  25,
+  window.innerWidth / window.innerHeight,
+  0.1,
+  100
+);
+camera.position.z = 9;
+const canvas = document.querySelector("canvas");
+const renderer = new THREE.WebGLRenderer({ canvas: canvas, antialias: true });
+
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+const radius = 1.3;
+const segments = 64;
+const orbitRadius = 4.5;
+const colors = [0xff0000, 0x00ff00, 0x0000ff, 0xffff00];
+const spheres = new THREE.Group();
+
+const loader = new RGBELoader();
+const texture = loader.load(
+  "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/modern_evening_street_1k.hdr",
+  function (texture) {
+    texture.mapping = THREE.EquirectangularReflectionMapping; // For proper colors
+    // scene.background = texture;
+    scene.environment = texture;
+  }
+);
+
+const ambientLight = new THREE.AmbientLight(0xffffff, 0.5);
+scene.add(ambientLight);
+
+const keyLight = new THREE.DirectionalLight(0xffffff, 1);
+keyLight.position.set(5, 5, 5);
+scene.add(keyLight);
+
+// const fillLight = new THREE.DirectionalLight(0xffffff, 0.7);
+// fillLight.position.set(-5, 3, -5);
+// scene.add(fillLight);
+
+// const backLight = new THREE.DirectionalLight(0xffffff, 0.3);
+// backLight.position.set(0, -5, -5);
+// scene.add(backLight);
+
+for (let i = 0; i < 4; i++) {
+  const geometry = new THREE.SphereGeometry(radius, segments, segments);
+  const material = new THREE.MeshStandardMaterial({
+    color: colors[i],
+  });
+
+  const sphere = new THREE.Mesh(geometry, material);
+
+  const textureLoader = new THREE.TextureLoader();
+  const texture = textureLoader.load("/stars.jpg");
+  material.map = texture;
+
+  const angle = (i / 4) * (Math.PI * 2);
+  sphere.position.x = orbitRadius * Math.cos(angle);
+  sphere.position.z = orbitRadius * Math.sin(angle);
+
+  spheres.add(sphere);
+}
+
+spheres.rotation.x = 0.1;
+spheres.position.y = -0.8;
+scene.add(spheres);
+
+// const controls = new OrbitControls(camera, renderer.domElement); // Canvas ke around camera ghumega
+
+// For responsive
+window.addEventListener("resize", function (e) {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  renderer.setSize(window.innerWidth, window.innerHeight); // Setting size of the canvas
+  camera.updateProjectionMatrix(); // This is necessary as this controls the object to not to shrink or get wider when screen chnges
+});
+
+renderer.render(scene, camera);
+
+setInterval(() => {
+  gsap.to(spheres.rotation, {
+    y: `+=${Math.PI / 2}`,
+    duration: 2,
+    ease: "expo.easeInOut",
+  });
+}, 2500);
+
+function animate() {
+  window.requestAnimationFrame(animate); // It runs the animate function on every frame
+  // controls.update();
+  renderer.render(scene, camera);
+}
+animate();
